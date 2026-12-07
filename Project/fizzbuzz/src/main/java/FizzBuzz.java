@@ -1,8 +1,11 @@
 public class FizzBuzz {
     public static String convert(int n) {
-        if (n % 3 == 0 && n % 5 == 0) return "FizzBuzz";
-        if (n % 3 == 0) return "Fizz";
-        if (n % 5 == 0) return "Buzz";
+        boolean isFizz = n % 3 == 0;
+        boolean isBuzz = n % 5 == 0;
+
+        if (isFizz && isBuzz) return "FizzBuzz";
+        if (isFizz) return "Fizz";
+        if (isBuzz) return "Buzz";
         return String.valueOf(n);
     }
 }

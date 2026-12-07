@@ -1,6 +1,4 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -31,29 +29,9 @@ public class FizzBuzzTest {
         assertEquals("Buzz", FizzBuzz.convert(input));
     }
 
-    @Test
-    void testFizzBuzz15() {
-        assertEquals("FizzBuzz", FizzBuzz.convert(15));
+    @ParameterizedTest(name = "{0} returns FizzBuzz")
+    @ValueSource(ints = {15, 30, 45, 60, 90})
+    void multipleOfThreeAndFiveReturnsFizzBuzz(int input) {
+        assertEquals("FizzBuzz", FizzBuzz.convert(input));
     }
-
-    @Test
-    void testFizzBuzz30() {
-        assertEquals("FizzBuzz", FizzBuzz.convert(30));
-    }
-
-    @Test
-    void testFizzBuzz45() {
-        assertEquals("FizzBuzz", FizzBuzz.convert(45));
-    }
-
-    @Test
-    void testFizzBuzz60() {
-        assertEquals("FizzBuzz", FizzBuzz.convert(60));
-    }
-
-    @Test
-    void testFizzBuzz90() {
-        assertEquals("FizzBuzz", FizzBuzz.convert(90));
-    }
-
 }
