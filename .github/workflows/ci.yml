@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: fizzbuzz # แก้ให้ตรงกับโฟลเดอร์ที่มี pom.xml
+        working-directory: Project/fizzbuzz
 
     steps:
       - uses: actions/checkout@v4
