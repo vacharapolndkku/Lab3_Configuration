@@ -1,31 +1,18 @@
-
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class FizzBuzzTest {
 
-    @Test
-    void testNormalNumber1() {
-        assertEquals("1", FizzBuzz.convert(1));
-    }
-
-    @Test
-    void testNormalNumber2() {
-        assertEquals("2", FizzBuzz.convert(2));
-    }
-
-    @Test
-    void testNormalNumber4() {
-        assertEquals("4", FizzBuzz.convert(4));
-    }
-
-    @Test
-    void testNormalNumber7() {
-        assertEquals("7", FizzBuzz.convert(7));
-    }
-
-    @Test
-    void testNormalNumber98() {
-        assertEquals("98", FizzBuzz.convert(98));
+    @ParameterizedTest(name = "{0} returns \"{1}\"")
+    @CsvSource({
+        "1, 1",
+        "2, 2",
+        "4, 4",
+        "7, 7",
+        "98, 98"
+    })
+    void normalNumberReturnsItself(int input, String expected) {
+        assertEquals(expected, FizzBuzz.convert(input));
     }
 }
